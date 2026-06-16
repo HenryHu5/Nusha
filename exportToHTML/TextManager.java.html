@@ -1,0 +1,78 @@
+<html>
+<head>
+<title>TextManager.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+TextManager.java</font>
+</center></td></tr></table>
+<pre><span class="s0">public class </span><span class="s1">TextManager </span><span class="s2">{</span>
+    <span class="s0">private final </span><span class="s1">String input</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">position</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">line</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">column</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">TextManager</span><span class="s2">(</span><span class="s1">String input</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">input </span><span class="s2">= </span><span class="s1">input</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">position </span><span class="s2">= </span><span class="s3">0</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">line </span><span class="s2">= </span><span class="s3">1</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">column </span><span class="s2">= </span><span class="s3">1</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public boolean </span><span class="s1">isAtEnd</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">position </span><span class="s2">&gt;= </span><span class="s1">input</span><span class="s2">.</span><span class="s1">length</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public char </span><span class="s1">PeekCharacter</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">isAtEnd</span><span class="s2">()) {</span>
+            <span class="s0">return </span><span class="s4">'</span><span class="s0">\0</span><span class="s4">'</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">input</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">position</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public char </span><span class="s1">PeekCharacter</span><span class="s2">(</span><span class="s0">int </span><span class="s1">dist</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">position </span><span class="s2">+ </span><span class="s1">dist </span><span class="s2">&gt;= </span><span class="s1">input</span><span class="s2">.</span><span class="s1">length</span><span class="s2">()) {</span>
+            <span class="s0">return </span><span class="s4">'</span><span class="s0">\0</span><span class="s4">'</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">input</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">position </span><span class="s2">+ </span><span class="s1">dist</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public char </span><span class="s1">GetCharacter</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">isAtEnd</span><span class="s2">()) {</span>
+            <span class="s0">return </span><span class="s4">'</span><span class="s0">\0</span><span class="s4">'</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">char </span><span class="s1">Character </span><span class="s2">= </span><span class="s1">input</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">position</span><span class="s2">);</span>
+        <span class="s1">position</span><span class="s2">++;</span>
+        <span class="s0">return </span><span class="s1">Character</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s0">public int </span><span class="s1">GetLine</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">isAtEnd</span><span class="s2">() &amp;&amp; </span><span class="s1">input</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">position</span><span class="s2">) == </span><span class="s4">'</span><span class="s0">\n</span><span class="s4">'</span><span class="s2">) {</span>
+            <span class="s1">line</span><span class="s2">++;</span>
+            <span class="s1">column </span><span class="s2">= </span><span class="s3">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">line</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public int </span><span class="s1">GetColumn</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">isAtEnd</span><span class="s2">() &amp;&amp; </span><span class="s1">input</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">position</span><span class="s2">) == </span><span class="s4">'</span><span class="s0">\n</span><span class="s4">'</span><span class="s2">) {</span>
+            <span class="s1">column </span><span class="s2">= </span><span class="s3">1</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">column</span><span class="s2">++;</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">column</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
